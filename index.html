@@ -1,0 +1,3962 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="title" content="KAREACM SiGBED | Student Chapter">
+    <title>KARE ACM SiGBED | Student Chapter</title>
+    
+    <!-- FlexSlider CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flexslider@2.7.2/flexslider.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.7;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .col-xs-12, .col-md-3, .col-md-6, .col-lg-3, .col-lg-6 {
+            padding: 0 15px;
+        }
+
+        .col-xs-12 {
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .col-md-3 {
+                width: 25%;
+            }
+            .col-md-6 {
+                width: 50%;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .col-lg-3 {
+                width: 25%;
+            }
+            .col-lg-6 {
+                width: 50%;
+            }
+        }
+
+        /* Top Bar Styles */
+        #topBar {
+            background-color: #fff;
+            padding: 4px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 10px;
+        }
+
+        #topBar .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        #topBar .col-xs-12 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 20px;
+        }
+
+        .topbarleft {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            flex-wrap: nowrap;
+        }
+
+        .topbaright {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+            flex-wrap: nowrap;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        .push-left {
+            float: left;
+        }
+
+        .push-right {
+            float: right;
+        }
+
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .govBranding {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .govBranding img {
+            width: 20px;
+            height: auto;
+        }
+
+        .govBranding ul {
+            list-style: none;
+            display: flex;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .govBranding ul li {
+            margin: 0;
+        }
+
+        .govBranding a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 12px;
+        }
+
+        #accessibility {
+            display: flex;
+        }
+
+        #accessibilityMenu {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        #accessibilityMenu li {
+            position: relative;
+        }
+
+        #accessibilityMenu button,
+        #accessibilityMenu a {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 3px 5px;
+            display: flex;
+            align-items: center;
+            color: #333;
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        #accessibilityMenu button:hover,
+        #accessibilityMenu a:hover {
+            color: #4729A3;
+        }
+
+        #accessibilityMenu svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .skipContent {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .languageCont {
+            position: relative;
+        }
+
+        .language {
+            background: #fff;
+            border: 1px solid #4729A3;
+            border-radius: 2px;
+            padding: 5px 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 45px;
+            height: auto;
+            cursor: pointer;
+        }
+
+        .language span {
+            font-size: 14px;
+            font-weight: bold;
+            color: #4729A3;
+            letter-spacing: 2px;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .language:hover {
+            background: #f5f5f5;
+            border-color: #5a3bb8;
+        }
+
+        .socialIcons {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+            min-width: 120px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .languageCont:hover .socialIcons {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .socialIcons li {
+            padding: 5px 0;
+        }
+
+        .socialIcons a {
+            display: block;
+            padding: 5px 10px;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .socialIcons a:hover {
+            background: #f5f5f5;
+        }
+
+
+        /* Security Notice Card */
+        .security-notice {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 4px 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 8px;
+            width: 240px;
+            max-width: 240px;
+            z-index: 999;
+            line-height: 1.2;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .security-notice h4 {
+            margin: 0 0 2px 0;
+            font-size: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .security-notice p {
+            margin: 2px 0;
+            color: #666;
+            line-height: 1.2;
+            font-size: 8px;
+        }
+
+        .security-notice .ip-address {
+            font-weight: bold;
+            color: #4729A3;
+            font-family: monospace;
+        }
+
+        /* Header Middle Section */
+        .header-wrapper {
+            background-color: #fff;
+            padding: 20px 0;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .header-wrapper .container {
+            position: relative;
+        }
+
+        .header-wrapper .col-lg-3:last-child {
+            padding-right: 0 !important;
+        }
+
+        .header-wrapper .row {
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .col-lg-3:first-child,
+        .col-md-3:first-child {
+            padding-left: 0;
+        }
+
+        .col-lg-3:last-child,
+        .col-md-3:last-child {
+            padding-right: 0;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo-placeholder {
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            height: auto;
+            width: auto;
+            max-width: 100%;
+        }
+
+        .logo_text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            width: auto;
+            min-width: auto;
+        }
+
+        .site_name_english {
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+            display: block;
+            white-space: nowrap;
+            line-height: 1.3;
+        }
+
+        .separator {
+            color: #4729A3;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #666;
+            display: block;
+            margin: 0;
+            margin-top: 4px;
+            font-weight: normal;
+            line-height: 1.4;
+        }
+
+/* Header Right Logos */
+        .header-right {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+            margin-right: 0;
+            padding-right: 0;
+        }
+
+        .sw-logo {
+            max-height: 60px;
+            width: auto;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .menuToggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            font-size: 24px;
+            color: #4729A3;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .menuToggle:hover {
+            background: #f5f5f5;
+        }
+
+        .menuToggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Navigation Bar */
+        .main-nav {
+            background-color: #fff;
+            border-bottom: 2px solid #4729A3;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #4729A3;
+        }
+
+        .nav-item.active .nav-link {
+            color: #4729A3;
+        }
+
+        .nav-item.active .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #4729A3;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.3s;
+            width: 12px;
+            height: 12px;
+        }
+
+        .nav-item.dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            list-style: none;
+            min-width: 180px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            z-index: 1000;
+            border-top: 2px solid #4729A3;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item.dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .dropdown-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #f5f5f5;
+            color: #4729A3;
+            padding-left: 25px;
+        }
+
+        /* Logo Placeholders */
+        .logo-placeholder {
+            display: block;
+        }
+
+        .logo-placeholder img {
+            height: auto;
+            width: auto;
+            max-width: 200px;
+            max-height: 80px;
+            display: block;
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 991px) {
+            .header-wrapper .row {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .col-lg-3 {
+                width: 100%;
+            }
+
+            .header-right {
+                justify-content: center;
+            }
+
+            .menuToggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .top-bar .row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .push-left, .push-right {
+                float: none;
+            }
+
+            .topbarleft, .topbaright {
+                justify-content: center;
+            }
+
+            .nav-list {
+                flex-wrap: wrap;
+            }
+
+            .nav-link {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .header-right {
+                flex-direction: row;
+                gap: 10px;
+            }
+        }
+
+        .hidden-xs {
+            display: block;
+        }
+
+        /* Announcements Marquee Section */
+        .announcements-section {
+            background: #e8e8e8;
+            padding: 12px 0;
+            width: 100%;
+            border-top: 1px solid #d0d0d0;
+            border-bottom: 1px solid #d0d0d0;
+        }
+
+        .announcements-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .announcements-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .announcements-text {
+            font-weight: bold;
+            font-size: 15px;
+            color: #1a4d8c;
+            white-space: nowrap;
+        }
+
+        .announcements-icon {
+            color: #1a4d8c;
+            font-size: 16px;
+        }
+
+        .announcements-marquee-wrapper {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .announcements-marquee {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .announcements-content {
+            display: inline-flex;
+            align-items: center;
+            gap: 30px;
+            white-space: nowrap;
+            animation: scrollAnnouncements 60s linear infinite;
+        }
+
+        .announcements-content.paused {
+            animation-play-state: paused;
+        }
+
+        .announcement-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .announcement-link:hover {
+            color: #1a4d8c;
+            text-decoration: underline;
+        }
+
+        .announcement-separator {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .announcements-control {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a90e2;
+            font-size: 18px;
+            transition: color 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .announcements-control:hover {
+            color: #1a4d8c;
+        }
+
+        .announcements-control:focus {
+            outline: 2px solid #1a4d8c;
+            outline-offset: 2px;
+        }
+
+        @keyframes scrollAnnouncements {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .announcements-container {
+                padding: 0 15px;
+                gap: 15px;
+            }
+
+            .announcements-text {
+                font-size: 13px;
+            }
+
+            .announcement-link {
+                font-size: 12px;
+            }
+
+            .announcements-icon {
+                font-size: 14px;
+            }
+
+            .announcements-control {
+                font-size: 16px;
+                padding: 5px 8px;
+            }
+        }
+
+        /* Image Slider Styles */
+        .section-row {
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .home-slider {
+            position: relative;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .home-slider .flexslider {
+            margin: 0;
+            border: none;
+            border-radius: 0;
+        }
+
+        .home-slider .slides {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .home-slider .slides li {
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        .home-slider .slides li img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 500px;
+            object-fit: cover;
+        }
+
+        .home-slider .slides li a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .slider-loader {
+            width: 100%;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #fff;
+            z-index: 10;
+        }
+
+        .slider-loader::before {
+            content: "";
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #29136C;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .slider-loaded .slider-loader {
+            display: none;
+        }
+
+        .flex-direction-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .flex-direction-nav a {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #4729A3;
+            text-align: center;
+            line-height: 48px;
+            border-radius: 50%;
+            text-decoration: none;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(71, 41, 163, 0.1);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .home-slider:hover .flex-direction-nav a {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .flex-direction-nav a:hover {
+            background: #4729A3;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(71, 41, 163, 0.3), 0 2px 4px rgba(0, 0, 0, 0.1);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .flex-direction-nav a:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .flex-direction-nav .flex-prev {
+            left: 24px;
+        }
+
+        .flex-direction-nav .flex-next {
+            right: 24px;
+        }
+
+        .flex-direction-nav a:before {
+            content: '';
+            display: none;
+        }
+
+        .flex-direction-nav .flex-prev:before {
+            display: none;
+        }
+
+        .flex-direction-nav .flex-next:before {
+            display: none;
+        }
+
+        .flex-direction-nav .flex-prev {
+            font-size: 0;
+        }
+
+        .flex-direction-nav .flex-prev:after {
+            content: '<';
+            display: block;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 600;
+            font-size: 24px;
+            line-height: 1;
+            color: inherit;
+        }
+
+        .flex-direction-nav .flex-next {
+            font-size: 0;
+        }
+
+        .flex-direction-nav .flex-next:after {
+            content: '>';
+            display: block;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 600;
+            font-size: 24px;
+            line-height: 1;
+            color: inherit;
+        }
+
+        /* Override FlexSlider default arrow icons */
+        .flex-direction-nav a.flex-prev:before,
+        .flex-direction-nav a.flex-next:before {
+            display: none !important;
+        }
+
+        .home-slider.flexslider .flex-control-nav {
+            display: none;
+        }
+
+        .flex-direction-nav a:focus {
+            outline: 3px solid rgb(158, 87, 0);
+            outline-offset: -2px;
+        }
+
+        @media (max-width: 768px) {
+            .home-slider .slides li img {
+                max-height: 300px;
+            }
+
+            .slider-loader {
+                height: 300px;
+            }
+
+            .flex-direction-nav a {
+                width: 44px;
+                height: 44px;
+                line-height: 44px;
+                font-size: 20px;
+            }
+
+            .flex-direction-nav .flex-prev:after,
+            .flex-direction-nav .flex-next:after {
+                font-size: 20px;
+            }
+
+            .flex-direction-nav .flex-prev {
+                left: 16px;
+            }
+
+            .flex-direction-nav .flex-next {
+                right: 16px;
+            }
+        }
+
+        /* About Section */
+        .about-section {
+            background: #f4f4f9;
+            padding: 30px 5px;
+        }
+
+        .info-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 5px;
+        }
+
+        .profile-cards {
+            flex: 1;
+            min-width: 320px;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-heading {
+            font-size: 26px;
+            font-weight: bold;
+            color: #4729A3;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #4729A3;
+            font-family: Tahoma, Verdana, sans-serif;
+            line-height: 1.3;
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.03);
+        }
+
+        .profile-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .profile-card h3 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: bold;
+            font-family: Tahoma, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .profile-card p {
+            margin: 6px 0;
+            font-size: 14px;
+            color: #555;
+            font-family: Tahoma, Verdana, sans-serif;
+            line-height: 1.5;
+        }
+
+        .social-icons {
+            margin-top: 6px;
+        }
+
+        .social-icons a {
+            margin-right: 10px;
+            font-size: 18px;
+            color: #512da8;
+            transition: color 0.2s ease, transform 0.2s ease;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            color: #000;
+            transform: scale(1.2);
+        }
+
+        .about-section-text {
+            flex: 2;
+            min-width: 320px;
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .about-section-text h4 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #4729A3;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #4729A3;
+            font-family: Tahoma, Verdana, sans-serif;
+            line-height: 1.3;
+        }
+
+        .about-content-item h5 {
+            font-size: 19px;
+            font-weight: bold;
+            color: #4729A3;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            font-family: Tahoma, Verdana, sans-serif;
+            line-height: 1.4;
+        }
+
+        .about-content-item h5:first-of-type {
+            margin-top: 0;
+        }
+
+        .about-content-item p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 16px;
+            text-align: justify;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .section-logo {
+            float: left;
+            margin: 0 20px 15px 0;
+            clear: left;
+        }
+
+        .section-logo img {
+            max-width: 150px;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .acm-logo {
+            max-width: 60px;
+        }
+
+        .sigbed-logo {
+            max-width: 180px;
+        }
+
+        .about-content-item h5 {
+            clear: both;
+        }
+
+        .about-content-item h5:first-of-type {
+            clear: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 991px) {
+            .info-wrapper {
+                flex-direction: column;
+            }
+
+            .profile-cards {
+                max-width: 100%;
+            }
+
+            .about-section-text {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                padding: 20px 5px;
+            }
+
+            .profile-card {
+                padding: 15px;
+            }
+
+            .profile-card img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .about-section-text {
+                padding: 20px;
+            }
+
+            .about-section-text h4 {
+                font-size: 24px;
+            }
+
+            .section-heading {
+                font-size: 24px;
+            }
+
+            .about-content-item h5 {
+                font-size: 18px;
+            }
+
+            .about-content-item p {
+                font-size: 15px;
+            }
+
+            .section-logo {
+                float: none;
+                margin: 15px auto;
+                text-align: center;
+                display: block;
+            }
+
+            .section-logo img {
+                max-width: 120px;
+            }
+
+            .acm-logo {
+                max-width: 50px;
+            }
+
+            .sigbed-logo {
+                max-width: 150px;
+            }
+        }
+
+        .header-menu-toggle {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        @media (max-width: 767px) {
+            .hidden-xs {
+                display: none;
+            }
+
+            .header-menu-toggle {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                padding: 0;
+            }
+
+            .menuToggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .menuToggle .icon-menu {
+                font-size: 28px;
+                line-height: 1;
+            }
+
+            .main-nav {
+                position: relative;
+            }
+
+            .main-nav .container {
+                padding: 0 15px;
+            }
+
+            .nav-list {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: #fff;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                z-index: 1000;
+                align-items: stretch;
+                padding: 0;
+                margin: 0;
+            }
+
+            .nav-list.active {
+                max-height: 1000px;
+                padding: 10px 0;
+            }
+
+            .nav-item {
+                width: 100%;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .nav-item:last-child {
+                border-bottom: none;
+            }
+
+            .nav-link {
+                width: 100%;
+                padding: 15px 20px;
+                justify-content: space-between;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                border-top: none;
+                background: #f9f9f9;
+                display: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .nav-item.dropdown.active .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-menu li {
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .dropdown-menu a {
+                padding: 12px 20px 12px 40px;
+            }
+
+            .header-wrapper {
+                padding: 15px 0;
+            }
+
+            .header-wrapper .row {
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: nowrap;
+            }
+
+            .header-wrapper .col-lg-3 {
+                padding: 0 10px;
+            }
+
+            .logo {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .logo_text {
+                width: auto;
+                min-width: auto;
+            }
+
+            .site_name_english {
+                font-size: 14px;
+                white-space: normal;
+            }
+
+            .tagline {
+                font-size: 12px;
+            }
+        }
+
+        /* News & Calendar Section */
+        .news-calendar-section {
+            padding: 40px 0;
+            background: #fff;
+            width: 100%;
+        }
+
+        .news-calendar-section .container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+
+        .news-calendar-wrapper {
+            display: flex;
+            gap: 20px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .news-section,
+        .calendar-section {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 18px;
+            font-family: Tahoma, Verdana, sans-serif;
+            line-height: 1.3;
+        }
+
+        /* News Section */
+        .news-section {
+            flex: 1;
+            background: #e9e7fb;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .news-header {
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+
+        .news-section h3 {
+            font-size: 26px;
+            margin: 0 0 12px 0;
+            color: #111;
+            font-family: Tahoma, Verdana, sans-serif;
+            line-height: 1.3;
+            font-weight: bold;
+        }
+
+        .news-tagline {
+            font-size: 14px;
+            color: #555;
+            margin: 0 0 16px 0;
+            line-height: 1.7;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .news-social-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .news-social-links .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #4729A3;
+            color: #fff;
+            border-radius: 25px;
+            padding: 8px 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .news-social-links .social-link i {
+            font-size: 16px;
+        }
+
+        .news-social-links .social-link span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .news-social-links .social-link:hover {
+            background: #5a3bb8;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(71, 41, 163, 0.4);
+        }
+
+        .news-tagline {
+            font-size: 14px;
+            color: #555;
+            margin: 0;
+            line-height: 1.6;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        /* Featured Latest News Highlight */
+        .featured-news {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, #6a1b9a 0%, #512da8 100%);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(106, 27, 154, 0.3);
+            color: white;
+            animation: highlightPulse 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .featured-news.hidden {
+            display: none;
+        }
+
+        .featured-news-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #ffeb3b;
+            color: #6a1b9a;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .featured-news-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .featured-news-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid rgba(255,255,255,0.3);
+            flex-shrink: 0;
+        }
+
+        .featured-news-text {
+            flex: 1;
+        }
+
+        .featured-news-date {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .featured-news-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .featured-news-source {
+            font-size: 13px;
+            opacity: 0.8;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(106, 27, 154, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 12px 35px rgba(106, 27, 154, 0.5);
+                transform: scale(1.02);
+            }
+        }
+
+        .news-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #4729A3;
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(71, 41, 163, 0.3);
+            font-family: Tahoma, Verdana, sans-serif;
+            z-index: 10;
+        }
+
+        .news-prev-btn {
+            left: 10px;
+        }
+
+        .news-next-btn {
+            right: 10px;
+        }
+
+        .news-nav-btn:hover {
+            background: #5a3bb8;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 12px rgba(71, 41, 163, 0.5);
+        }
+
+        .news-nav-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .news-nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+            box-shadow: none;
+        }
+
+        #newsSliderContainer {
+            overflow: hidden;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 0 60px;
+        }
+
+        #newsSliderTrack {
+            display: flex;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .news-card {
+            width: 100%;
+            max-width: 100%;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-right: 20px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        @media (min-width: 992px) {
+            .news-card {
+                width: calc(50% - 10px);
+                min-width: 300px;
+                max-width: 350px;
+            }
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .news-card-content {
+            padding: 16px;
+            font-family: Tahoma, Verdana, sans-serif;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card-content div {
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .news-card-content div[style*="font-weight: bold"] {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .news-card-content div[style*="color: #666"] {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Calendar Widget */
+        .calendar-widget {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .calendar-month {
+            font-size: 17px;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+            font-family: Tahoma, Verdana, sans-serif;
+            line-height: 1.4;
+        }
+
+        .calendar-nav-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #4729A3;
+            background: #fff;
+            color: #4729A3;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-nav-btn:hover {
+            background: #4729A3;
+            color: #fff;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: #666;
+            padding: 8px 0;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: Tahoma, Verdana, sans-serif;
+            font-weight: 500;
+        }
+
+        .calendar-day:hover {
+            background: #f0f0f0;
+        }
+
+        .calendar-day.other-month {
+            color: #ccc;
+        }
+
+        .calendar-day.weekly-holiday {
+            background: #e8e4f5;
+            color: #4729A3;
+            font-weight: bold;
+        }
+
+        .calendar-day.gazetted-holiday {
+            background: #ff4444;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .calendar-day.restricted-holiday {
+            background: #44ff44;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .calendar-day {
+            position: relative;
+        }
+
+        .calendar-day-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 1000;
+            margin-bottom: 5px;
+            pointer-events: none;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .calendar-day-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #333;
+        }
+
+        .calendar-day:hover .calendar-day-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        .calendar-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+            font-family: Tahoma, Verdana, sans-serif;
+            line-height: 1.5;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .legend-color.red {
+            background: #ff4444;
+        }
+
+        .legend-color.green {
+            background: #44ff44;
+        }
+
+        .legend-color.purple {
+            background: #e8e4f5;
+            border: 1px solid #4729A3;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            font-family: Tahoma, Verdana, sans-serif;
+            background: #faf9ff;
+            padding: 60px 0;
+            width: 100%;
+        }
+
+        .testimonials-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .carousel-container {
+            max-width: 100%;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s ease;
+            animation: none !important;
+        }
+
+        .carouselCard {
+            flex: 0 0 700px;
+            background: #f1efff;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 0 20px;
+            opacity: 0.4;
+            transform: scale(0.9);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-sizing: border-box;
+            animation: none !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carouselCard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .carouselCard.active::before {
+            left: 100%;
+        }
+
+        .carouselCard.active {
+            opacity: 1;
+            transform: scale(1);
+            background: #ffffff;
+            box-shadow: 0 15px 35px rgba(71, 41, 163, 0.2);
+            z-index: 2;
+        }
+
+        .carouselCard:hover {
+            transform: scale(0.95);
+        }
+
+        .carouselCard.active:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(71, 41, 163, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+        }
+
+        .carouselCard img.logo {
+            height: 60px;
+            width: auto;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: grayscale(0.3);
+        }
+
+        .carouselCard.active img.logo {
+            filter: grayscale(0);
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            transition: all 0.4s ease;
+        }
+
+        .card-body p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #222;
+            font-family: Tahoma, Verdana, sans-serif;
+            transition: color 0.3s ease;
+        }
+
+        .carouselCard.active .card-body p {
+            color: #333;
+        }
+
+        .carouselCard img.person {
+            width: 140px;
+            height: auto;
+            border-radius: 12px;
+            margin: 0;
+            flex-shrink: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .carouselCard.active img.person {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(71, 41, 163, 0.2);
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: #4729A3;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: Tahoma, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(71, 41, 163, 0.3);
+        }
+
+        .arrow:hover {
+            background: #5a3bb8;
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 6px 20px rgba(71, 41, 163, 0.4);
+        }
+
+        .arrow:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .arrow:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+        }
+
+        .arrow.left { 
+            left: 10px; 
+        }
+
+        .arrow.right { 
+            right: 10px; 
+        }
+
+        .testimonials-title {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin: 0 0 10px 0;
+            color: #000;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .testimonials-subtitle {
+            font-size: 18px;
+            text-align: center;
+            color: #4729A3;
+            font-weight: bold;
+            margin-bottom: 40px;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        .carouselCard h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1.3;
+            font-family: Tahoma, Verdana, sans-serif;
+            color: #333;
+        }
+
+        .subtext {
+            font-size: 14px;
+            color: #444;
+            margin: 0;
+            line-height: 1.2;
+            font-family: Tahoma, Verdana, sans-serif;
+        }
+
+        @media screen and (max-width: 992px) {
+            .carouselCard {
+                flex: 0 0 85%;
+                padding: 25px;
+                margin: 0 15px;
+            }
+
+            .testimonials-title {
+                font-size: 28px;
+            }
+
+            .testimonials-subtitle {
+                font-size: 16px;
+                margin-bottom: 30px;
+            }
+
+            .card-body {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .card-body p {
+                text-align: center;
+                font-size: 15px;
+            }
+
+            .carouselCard img.person {
+                width: 120px;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .carouselCard img.logo {
+                height: 50px;
+            }
+
+            .carouselCard h3 {
+                font-size: 16px;
+            }
+
+            .subtext {
+                font-size: 13px;
+            }
+
+            .arrow {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
+
+            .arrow.left {
+                left: 8px;
+            }
+
+            .arrow.right {
+                right: 8px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .testimonials-section {
+                padding: 40px 0;
+            }
+
+            .testimonials-wrapper {
+                padding: 0 10px;
+            }
+
+            .carouselCard {
+                flex: 0 0 92%;
+                padding: 20px;
+                margin: 0 10px;
+                border-radius: 16px;
+            }
+
+            .testimonials-title {
+                font-size: 24px;
+                margin-bottom: 8px;
+            }
+
+            .testimonials-subtitle {
+                font-size: 14px;
+                margin-bottom: 25px;
+            }
+
+            .card-header {
+                margin-bottom: 15px;
+            }
+
+            .carouselCard img.logo {
+                height: 45px;
+            }
+
+            .carouselCard h3 {
+                font-size: 15px;
+                line-height: 1.4;
+            }
+
+            .subtext {
+                font-size: 12px;
+            }
+
+            .card-body {
+                gap: 15px;
+            }
+
+            .card-body p {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+
+            .carouselCard img.person {
+                width: 100px;
+            }
+
+            .arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .arrow.left {
+                left: 5px;
+            }
+
+            .arrow.right {
+                right: 5px;
+            }
+
+            .carouselCard.active {
+                box-shadow: 0 12px 28px rgba(71, 41, 163, 0.25);
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .testimonials-section {
+                padding: 30px 0;
+            }
+
+            .testimonials-title {
+                font-size: 20px;
+            }
+
+            .testimonials-subtitle {
+                font-size: 13px;
+                margin-bottom: 20px;
+            }
+
+            .carouselCard {
+                flex: 0 0 95%;
+                padding: 15px;
+                margin: 0 5px;
+            }
+
+            .card-header {
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .carouselCard img.logo {
+                height: 40px;
+            }
+
+            .carouselCard h3 {
+                font-size: 14px;
+            }
+
+            .subtext {
+                font-size: 11px;
+            }
+
+            .card-body {
+                gap: 12px;
+            }
+
+            .card-body p {
+                font-size: 13px;
+                line-height: 1.4;
+            }
+
+            .carouselCard img.person {
+                width: 80px;
+            }
+
+            .arrow {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+        }
+
+        /* Footer Logo Carousel Section */
+        .footer-logos-section {
+            background: #e9e7fb;
+            padding: 50px 0;
+            width: 100%;
+        }
+
+        .container .row section.footerlogocarousel {
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+
+        .footerlogocarousel {
+            padding: 0;
+        }
+
+        .footerlogocarousel.withbg {
+            background: transparent;
+        }
+
+        .footerlogocarousel.withborder {
+            border: none;
+        }
+
+        .footerlogocarousel-outer {
+            position: relative;
+            padding: 0 60px;
+            width: 100%;
+        }
+
+        .footerScrollbar {
+            margin: 0;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            width: 100%;
+        }
+
+        .footerScrollbar .flex-viewport {
+            margin: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .footerScrollbar .flex-viewport ul {
+            width: 10000% !important;
+        }
+
+        .footerScrollbar .slides {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            width: 10000%;
+        }
+
+        .footerScrollbar .slides li {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            list-style: none;
+            float: left;
+            display: block;
+            width: 180px;
+            margin-right: 8px;
+        }
+
+        .footerScrollbar .slides li a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px 25px;
+            min-height: 120px;
+            height: 120px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footerScrollbar .slides li a:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            background: #ffffff;
+        }
+
+        .footerScrollbar .slides li img {
+            max-width: 100%;
+            max-height: 80px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .footerScrollbar .flex-direction-nav {
+            height: 0;
+            margin: 0;
+        }
+
+        .footerScrollbar .flex-direction-nav a {
+            width: 45px;
+            height: 45px;
+            background: #4729A3;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(71, 41, 163, 0.3);
+            text-indent: 0;
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .footerScrollbar .flex-direction-nav a:hover {
+            background: #5a3bb8;
+            opacity: 1;
+            box-shadow: 0 4px 12px rgba(71, 41, 163, 0.4);
+        }
+
+        .footerScrollbar .flex-direction-nav .flex-prev {
+            left: 0;
+            top: 50%;
+            margin-top: -22.5px;
+        }
+
+        .footerScrollbar .flex-direction-nav .flex-next {
+            right: 0;
+            top: 50%;
+            margin-top: -22.5px;
+        }
+
+        .footerScrollbar .flex-pauseplay {
+            display: none;
+        }
+
+        .footerScrollbar .flex-control-nav {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .footer-logos-section {
+                padding: 30px 0;
+            }
+
+            .footerlogocarousel-outer {
+                padding: 0 50px;
+            }
+
+            .footerScrollbar .slides li a {
+                min-height: 100px;
+                height: 100px;
+                padding: 15px 20px;
+                width: 160px;
+                margin: 0 6px;
+            }
+
+            .footerScrollbar .slides li img {
+                max-height: 70px;
+            }
+
+            .footerScrollbar .flex-direction-nav a {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .footerScrollbar .flex-direction-nav .flex-prev {
+                margin-top: -20px;
+            }
+
+            .footerScrollbar .flex-direction-nav .flex-next {
+                margin-top: -20px;
+            }
+        }
+
+        /* Responsive Design for News & Calendar */
+        @media (max-width: 991px) {
+            .news-calendar-wrapper {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .news-section,
+            .calendar-section {
+                width: 100%;
+            }
+
+            .news-section {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .news-calendar-section {
+                padding: 40px 0;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-image {
+                height: 250px;
+            }
+
+            .calendar-widget {
+                padding: 15px;
+            }
+
+            .calendar-month {
+                font-size: 18px;
+            }
+        }
+
+        /* Main Footer Section */
+        .main-footer {
+            background: #4729A3;
+            color: #ffffff;
+            padding: 40px 0 20px;
+            position: relative;
+            width: 100%;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .footer-column:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -15px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .footer-links-grid {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-link::before {
+            content: '>';
+            color: #ffffff;
+            font-weight: normal;
+        }
+
+        .footer-link:hover {
+            color: #e0e0e0;
+            text-decoration: underline;
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .footer-social {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .powered-by {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .follow-us-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+
+        .powered-by-logo {
+            margin: 10px 0;
+        }
+
+        .footer-logo-img {
+            max-width: 120px;
+            height: auto;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+
+        .follow-us {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            background: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .social-icon:hover {
+            background: #4729A3;
+            color: #ffffff;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #ffffff;
+            border: none;
+            border-radius: 50%;
+            color: #333;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top:hover {
+            background: #4729A3;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .scroll-to-top:focus {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 991px) {
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .footer-column:not(:last-child)::after {
+                display: none;
+            }
+
+            .footer-links-grid {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-social {
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-footer {
+                padding: 30px 0 15px;
+            }
+
+            .footer-container {
+                padding: 0 15px;
+            }
+
+            .footer-title {
+                font-size: 16px;
+            }
+
+            .footer-link {
+                font-size: 13px;
+            }
+
+            .footer-text {
+                font-size: 12px;
+            }
+
+            .social-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+
+            .scroll-to-top {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="mainHeader">
+        <!-- Top Bar -->
+        <div id="topBar">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="push-left topbarleft">
+                            <div class="govBranding">
+                                <img src="https://sis.kalasalingam.ac.in/images/kare_logo.png" alt="KARE Logo" style="width: 20px; height: auto;">
+                                <ul>
+                                    <li><a lang="ta" href="#">கலசலிங்கம்</a></li>
+                                    <li><a lang="en" href="#">Kalasalingam Academy of Research & Education</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="push-right topbaright">
+                            <div class="security-notice">
+                                <h4>Security Notice:</h4>
+                                <p>Your IP address <span class="ip-address" id="userIP">loading…</span> is being logged for security, audit and compliance purposes.</p>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Middle Section -->
+        <div class="header-wrapper">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-3 col-xs-12">
+                        <div class="logo">
+                            <a href="#" title="Go to home" class="site_logo" rel="home">
+                                <div class="logo-placeholder">
+                                    <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/KARE-ACM-SiGBED.png" alt="KARE ACM SiGBED Logo">
+                                </div>
+                                <div class="logo_text">
+                                    <span class="site_name_english">KARE ACM SIGBED <span class="separator">|</span> Student Chapter</span>
+                                    <span class="tagline">Empowering Embedded Systems Research</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-xs-12 header-menu-toggle">
+                        <button class="menuToggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu" type="button">
+                            <span class="icon-menu" aria-hidden="true">☰</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+        <div class="container">
+            <button class="menuToggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+                <span style="font-size: 24px;">☰</span>
+            </button>
+            <ul class="nav-list" id="navList">
+                <li class="nav-item active">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">
+                        About Us
+                        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Mission</a></li>
+                        <li><a href="#">Vision</a></li>
+                        <li><a href="#">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">
+                        Offerings
+                        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Solutions</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">
+                        Media
+                        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">News</a></li>
+                        <li><a href="#">Press Releases</a></li>
+                        <li><a href="#">Gallery</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">
+                        Documents
+                        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Reports</a></li>
+                        <li><a href="#">Publications</a></li>
+                        <li><a href="#">Forms</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">
+                        Connect
+                        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Social Media</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Image Slider Section -->
+    <section class="section-row apply-in-home">
+        <div id="slide" class="home-slider full-cntrl-bottom-caption-blank flexslider" 
+             aria-roledescription="carousel" 
+             role="region" 
+             aria-label="Home Page Banner">
+            <div class="slider-loader"></div>
+            <ul class="slides" role="presentation">
+                <li aria-roledescription="slide">
+                    <img decoding="async" 
+                         src="https://karesgbd.acm.org/wp-content/uploads/2025/12/Website-Herobar-scaled.jpg" 
+                         alt="KARE ACM SIGBED Hero Banner">
+                </li>
+                <li aria-roledescription="slide">
+                    <img src="https://karesgbd.acm.org/wp-content/uploads/2025/12/2026.jpeg" 
+                         alt="KARE ACM SIGBED 2026">
+                </li>
+                <li aria-roledescription="slide">
+                    <img src="https://karesgbd.acm.org/wp-content/uploads/2025/12/DigiCon3.0.jpg" 
+                         alt="DigiCon 3.0">
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Announcements Marquee Section -->
+    <section class="announcements-section">
+        <div class="announcements-container">
+            <div class="announcements-label">
+                <span class="announcements-text">Announcements</span>
+                <i class="fas fa-bullhorn announcements-icon"></i>
+            </div>
+            <div class="announcements-marquee-wrapper">
+                <div class="announcements-marquee" id="announcementsMarquee">
+                    <div class="announcements-content">
+                        <a href="https://karesgbd.acm.org/" target="_blank" class="announcement-link" onclick="return confirmRedirect(event)">
+                            Submissions closes on 6th December 2025 (5:00 PM) - Information Technology (Intermediary Guidelines and Digital Media Ethics Code)
+                        </a>
+                        <span class="announcement-separator">•</span>
+                        <a href="https://karesgbd.acm.org/" target="_blank" class="announcement-link" onclick="return confirmRedirect(event)">
+                            DigiCon 3.0 Registration Now Open - Register before 15th January 2026
+                        </a>
+                        <span class="announcement-separator">•</span>
+                        <a href="https://karesgbd.acm.org/" target="_blank" class="announcement-link" onclick="return confirmRedirect(event)">
+                            KARE ACM SIGBED Student Chapter Meeting Scheduled for 20th January 2026
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button class="announcements-control" id="announcementsToggle" aria-label="Pause/Resume announcements">
+                <i class="fas fa-pause" id="announcementsIcon"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="team" class="about-section">
+        <div class="info-wrapper">
+            <div class="profile-cards">
+                <h4 class="section-heading">Chapter Representatives</h4>
+                <div class="profile-card">
+                    <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/Dr.Munneswaran.V.jpg" alt="Dr. Muneeswaran V">
+                    <div>
+                        <h3>Dr. Muneeswaran V</h3>
+                        <p data-translate="faculty-sponsor">Faculty Sponsor &#8211; ACM SIGBED, KARE</p>
+                        <div class="social-icons">
+                            <a href="https://www.linkedin.com/in/drmunneeswaran" target="_blank" onclick="return confirmRedirect(event)" aria-label="LinkedIn profile">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/Dr.PKM-ECE-FCACM-SiGBED.jpg" alt="Dr. P Manikandan">
+                    <div>
+                        <h3>Dr. P Manikandan</h3>
+                        <p data-translate="faculty-coordinator">Faculty Coordinator &#8211; ACM SIGBED, KARE</p>
+                        <div class="social-icons">
+                            <!-- No link provided -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <img src="https://via.placeholder.com/100x100/4A90E2/FFFFFF?text=xxxxx" alt="xxxxx">
+                    <div>
+                        <h3>Dr. J Charles Pravin</h3>
+                        <p>Head of the Department - ECE</p>
+                        <div class="social-icons">
+                            <!-- No link provided -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/Chaiperson-SS.jpg" alt="Sai Siddardha Davuluri">
+                    <div>
+                        <h3>Mr. Sai Siddardha Davuluri</h3>
+                        <p data-translate="chairperson">Chairperson &#8211; ACM SIGBED, KARE</p>
+                        <div class="social-icons">
+                            <a href="https://www.linkedin.com/in/sai-siddardha" target="_blank" onclick="return confirmRedirect(event)" aria-label="LinkedIn profile">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://instagram.com/sai.siddardha" target="_blank" onclick="return confirmRedirect(event)" aria-label="Instagram profile">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://github.com/saisiddardha" target="_blank" onclick="return confirmRedirect(event)" aria-label="GitHub profile">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section-text">
+                <h4 id="about-title">About KARE SIGBED ACM</h4>
+                
+                <div id="about-content" class="about-content-item">
+        
+                    <h5 id="about-sigbed-title">About ACM SIGBED</h5>
+                    <div class="section-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Association_for_Computing_Machinery_%28ACM%29_logo.svg/2048px-Association_for_Computing_Machinery_%28ACM%29_logo.svg.png" alt="ACM Logo" class="acm-logo">
+                    </div>
+                    <p id="about-sigbed-text">ACM SIGBED (Special Interest Group on Embedded Systems) is a professional community dedicated to embedded and cyber-physical systems. SIGBED provides a vibrant platform for researchers, practitioners, and students to explore the fascinating world of embedded systems, real-time computing, and IoT technologies. The group organizes conferences, workshops, and publications that advance the state-of-the-art in embedded systems design, analysis, and applications. SIGBED&#8217;s mission is to foster collaboration, knowledge sharing, and innovation in the embedded systems domain.</p>
+                    
+                    <h5 id="about-chapter-title">About KARE ACM SIGBED Student Chapter</h5>
+                    <div class="section-logo">
+                        <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/KARE-ACM-SiGBED.png" alt="KARE ACM SIGBED Logo" class="sigbed-logo">
+                    </div>
+                    <p id="about-chapter-text">The KARE ACM SIGBED Student Chapter is an official student chapter of ACM SIGBED, established at Kalasalingam Academy of Research and Education. Our chapter emphasizes technical innovation, mentorship, and real-world applications aligned with the global SIGBED mission. We provide students with opportunities to engage in hands-on learning, research projects, and professional development activities.</p>
+                    <p id="about-focus-text">Our core focus: hands-on tutorials, project showcases, expert lectures, and collaborative engagement in embedded and real-time systems. Through workshops, technical sessions, hackathons, and competitions, we aim to bridge the gap between academic knowledge and industry requirements, preparing our members for successful careers in embedded systems and related fields.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Calendar Section -->
+    <section class="news-calendar-section">
+        <div class="container">
+            <div class="news-calendar-wrapper">
+                <!-- News Section -->
+                <div class="news-section">
+                    <div class="news-header">
+                        <h3><b>KARE ACM SIGBED News</b></h3>
+                        <p class="news-tagline">Our achievements, news, alerts of the student chapter. Stay updated with the latest events, workshops, and activities from KARE ACM SIGBED Student Chapter.</p>
+                        <div class="news-social-links">
+                            <a href="https://www.linkedin.com/company/kare-acm-sigbed" target="_blank" onclick="return confirmRedirect(event)" aria-label="LinkedIn" class="social-link">
+                                <i class="fab fa-linkedin"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="https://www.instagram.com/kare_acm_sigbed" target="_blank" onclick="return confirmRedirect(event)" aria-label="Instagram" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div id="newsSliderContainer">
+                        <button class="news-nav-btn news-prev-btn" id="newsPrevBtn" aria-label="Previous news">
+                            <span>&#8249;</span>
+                        </button>
+                        <button class="news-nav-btn news-next-btn" id="newsNextBtn" aria-label="Next news">
+                            <span>&#8250;</span>
+                        </button>
+                        <div id="newsSliderTrack">
+                            <!-- News cards - sorted from new to old (latest first) -->
+                            <div class="news-card" data-date="2025-10-27">
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/11/ROUND-2-Digicon.jpg" alt="DigiCon Hackathon Round 2">
+                                <div class="news-card-content">
+                                    <div style="color: #666;">27 Oct 2025</div>
+                                    <div style="font-weight: bold; color: #222;">DigiCon Hackathon Round 2</div>
+                                    <div style="color: #666;">Reported / Source: KARE ACM SIGBED</div>
+                                </div>
+                            </div>
+
+                            <div class="news-card" data-date="2025-10-02">
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/10/Gandhi-jayanthi-2025.png" alt="Gandhi Jayati 2025">
+                                <div class="news-card-content">
+                                    <div style="color: #666;">02 Oct 2025</div>
+                                    <div style="font-weight: bold; color: #222;">Gandhi Jayanti 2025</div>
+                                    <div style="color: #666;">Reported / Source: Web Development Division</div>
+                                </div>
+                            </div>
+
+                            <div class="news-card" data-date="2025-09-15">
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/09/TREASURE-HUNT-PNG.png" alt="Treasure Hunt">
+                                <div class="news-card-content">
+                                    <div style="color: #666;">15 Sep 2025</div>
+                                    <div style="font-weight: bold; color: #222;">Treasure Hunt &#8211; Non Technical</div>
+                                    <div style="color: #666;">Reported / Source: Web Development Division</div>
+                                </div>
+                            </div>
+
+                            <div class="news-card" data-date="2025-09-06">
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/09/KARE-Onam.png" alt="Onam">
+                                <div class="news-card-content">
+                                    <div style="color: #666;">06 Sep 2025</div>
+                                    <div style="font-weight: bold; color: #222;">Onam Wishes from KARE ACM SigBED</div>
+                                    <div style="color: #666;">Reported / Source: Public Relations Team</div>
+                                </div>
+                            </div>
+
+                            <div class="news-card" data-date="2025-07-14">
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/Inauguration-Poster.png" alt="Inauguration">
+                                <div class="news-card-content">
+                                    <div style="color: #666;">14 July 2025</div>
+                                    <div style="font-weight: bold; color: #222;">SiGBED KARE Student Chapter Inauguration</div>
+                                    <div style="color: #666;">Reported / Source: Nischal S Tumbeti</div>
+                                </div>
+                            </div>
+
+                            <div class="news-card" data-date="2025-06-19">
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/GI-Poster.png" alt="Grand Inauguration">
+                                <div class="news-card-content">
+                                    <div style="color: #666;">19 June 2025</div>
+                                    <div style="font-weight: bold; color: #222;">Grand Inauguration of KARE ACM SIGBED</div>
+                                    <div style="color: #666;">Reported / Source: Public Relations Team</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar Section -->
+                <div class="calendar-section">
+                    <h4 class="section-title">Calendar</h4>
+                    <div class="calendar-widget">
+                        <div class="calendar-header">
+                            <h5 class="calendar-month">JANUARY 2026</h5>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-weekdays">
+                                <div class="weekday">SUN</div>
+                                <div class="weekday">MON</div>
+                                <div class="weekday">TUE</div>
+                                <div class="weekday">WED</div>
+                                <div class="weekday">THU</div>
+                                <div class="weekday">FRI</div>
+                                <div class="weekday">SAT</div>
+                            </div>
+                            <div class="calendar-days" id="calendarDays">
+                                <!-- Calendar days will be generated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="calendar-legend">
+                            <div class="legend-item">
+                                <span class="legend-color red"></span>
+                                <span>Holiday</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color green"></span>
+                                <span>Event</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color purple"></span>
+                                <span>Weekly Holiday</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonials-wrapper">
+            <h2 class="testimonials-title">KARE Student Chapterians</h2>
+            <div class="testimonials-subtitle">TESTIMONIAL</div>
+
+            <div class="carousel-container">
+                <button class="arrow left" onclick="moveSlide(-1)">&#8249;</button>
+
+                <div style="overflow: hidden;">
+                    <div id="carouselTrack" class="carousel-track">
+                        <!-- CARD 1 -->
+                        <div class="carouselCard">
+                            <div class="card-header">
+                                <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" class="logo">
+                                <div>
+                                    <h3>Kalasalingam Academy of Research and Education</h3>
+                                    <div class="subtext">ACM SiGBED</div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p> We are happy to be part of ACM SiGBED <br><br><b>– KARE ACM SiGBED | Student Chapter </b></p>
+                            </div>
+                        </div>
+
+                        <!-- CARD 2 -->
+                        <div class="carouselCard">
+                            <div class="card-header">
+                                <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" class="logo">
+                                <div>
+                                    <h3>Kalasalingam Academy of Research and Education</h3>
+                                    <div class="subtext">Department of Electronics & Communications</div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>I've learned a lot while helping organize events that brought students together to explore and grow in embedded systems..<br><br><b>– Secretary | Ms. Selva Jotheha C A</b></p>
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/SJ-Secratory.png" class="person">
+                            </div>
+                        </div>
+
+                        <!-- CARD 3 -->
+                        <div class="carouselCard">
+                            <div class="card-header">
+                                <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" class="logo">
+                                <div>
+                                    <h3>Kalasalingam Academy of Research & Education</h3>
+                                    <div class="subtext">Department of Computer Science</div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Proud to lead the digital presence Bridging technology and community through dynamic, user focused platforms. Empowering students with every click and connection<br><br>– Web Information Manager | <b> Mr. Nischal S Tumbeti</b></p>
+                                <img src="https://karesgbd.acm.org/nischal-s-t/" class="person">
+                            </div>
+                        </div>
+
+                        <!-- CARD 4 -->
+                        <div class="carouselCard">
+                            <div class="card-header">
+                                <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" class="logo">
+                                <div>
+                                    <h3>Kalasalingam Academy of Research & Education</h3>
+                                    <div class="subtext">Department of Electronics & Communication</div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Being part of the PR team helped me build confidence and contribute meaningfully to the chapter. It taught me how communication can bring people together.<br><br> - Public Relation Team | <b> Mr.Neelakanteswar Reddy B</b></p>
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/BNR-PR-Team.png" class="person">
+                            </div>
+                        </div>
+
+                        <!-- CARD 5 -->
+                        <div class="carouselCard">
+                            <div class="card-header">
+                                <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" class="logo">
+                                <div>
+                                    <h3>Kalasalingam Academy of Research & Education</h3>
+                                    <div class="subtext">Department of Electronics & Communication</div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>As a member of the Web Development Team at KARE ACM SIGBED, I turn ideas into interactive experiences. This role has helped me grow both technically and creatively while contributing to something meaningful.<br><br> - Web Devlopement Team | <b> Ms. Varshitha Mallela</b></p>
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/M-Varshitha-Web.jpg" class="person">
+                            </div>
+                        </div>
+
+                        <!-- CARD 6 -->
+                        <div class="carouselCard">
+                            <div class="card-header">
+                                <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" class="logo">
+                                <div>
+                                    <h3>Kalasalingam Academy of Research & Education</h3>
+                                    <div class="subtext">Department of Electronics & Communication</div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>Joining the PR Team of the newly formed KARE ACM SIGBED chapter gave me the chance to work on something impactful right from the start. While I enjoy telling our story and reaching people, I am equally passionate about areas like Embedded Systems, AI and Cybersecurity and I look forward to exploring those paths through this platform.<br><br> - PR & Outreach Team | <b> Ms.Harshitha Guduri</b></p>
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/GH-PRTeam.jpg" class="person">
+                            </div>
+                        </div>
+
+                        <!-- CARD 7 -->
+                        <div class="carouselCard">
+                            <div class="card-header">
+                                <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" class="logo">
+                                <div>
+                                    <h3>Kalasalingam Academy of Research & Education</h3>
+                                    <div class="subtext">Department of Computer Science</div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p>It gave me the opportunity to organize events that mattered.<br><br><b>– Web Development Team | Mr. Santosh Kumar G</b></p>
+                                <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/Santosh.jpg" class="person">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="arrow right" onclick="moveSlide(1)">&#8250;</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Dropdown menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownItems = document.querySelectorAll('.nav-item.dropdown');
+            
+            dropdownItems.forEach(item => {
+                const link = item.querySelector('.nav-link');
+                const menu = item.querySelector('.dropdown-menu');
+                
+                // Handle click on mobile devices
+                if (window.innerWidth <= 768) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const parentItem = this.parentElement;
+                        const isOpen = parentItem.classList.contains('active');
+                        
+                        // Close all other dropdowns
+                        document.querySelectorAll('.nav-item.dropdown').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        
+                        // Toggle current dropdown
+                        if (!isOpen) {
+                            parentItem.classList.add('active');
+                        }
+                    });
+                }
+            });
+            
+            // Close dropdowns when clicking outside (desktop only)
+            if (window.innerWidth > 768) {
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.nav-item.dropdown')) {
+                        document.querySelectorAll('.nav-item.dropdown').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                    }
+                });
+            }
+            
+            // Active navigation item management
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!this.parentElement.classList.contains('dropdown')) {
+                        // Remove active class from all items
+                        document.querySelectorAll('.nav-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        
+                        // Add active class to clicked item
+                        this.parentElement.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Handle window resize for responsive dropdown behavior
+        window.addEventListener('resize', function() {
+            const dropdownMenus = document.querySelectorAll('.dropdown-menu');
+            
+            if (window.innerWidth > 768) {
+                dropdownMenus.forEach(menu => {
+                    menu.style.display = '';
+                });
+            }
+        });
+
+        // Fetch and display user IP address using ipify.org
+        function fetchUserIP() {
+            const ipElement = document.getElementById('userIP');
+            if (!ipElement) return;
+
+            fetch('https://api.ipify.org?format=json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const ip = data.ip;
+                    if (ip && ip.match(/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/)) {
+                        ipElement.textContent = ip;
+                    } else {
+                        ipElement.textContent = 'Unable to detect';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching IP:', error);
+                    ipElement.textContent = 'Unable to detect';
+                });
+        }
+
+        // Fetch IP when page loads
+        fetchUserIP();
+
+        // Confirm redirect function for external links
+        function confirmRedirect(event) {
+            const url = event.currentTarget.getAttribute('href');
+            if (url && url.startsWith('http')) {
+                const confirmed = confirm('You are about to leave this website. Do you want to continue?');
+                if (!confirmed) {
+                    event.preventDefault();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Calendar Functionality
+        // ============================================
+        // EASY CUSTOMIZATION: Add your events/holidays here
+        // Format: { date: day, month: monthNumber (0-11), year: year, type: 'holiday'|'event'|'weekly', title: 'Event Name' }
+        // 
+        // Month numbers: 0=Jan, 1=Feb, 2=Mar, 3=Apr, 4=May, 5=Jun, 6=Jul, 7=Aug, 8=Sep, 9=Oct, 10=Nov, 11=Dec
+        // Types: 'holiday' (red), 'event' (green), 'weekly' (light purple)
+        // ============================================
+        const CALENDAR_EVENTS = [
+            // January 2026 Events
+            { date: 26, month: 0, year: 2026, type: 'holiday', title: 'Republic Day' },
+            { date: 15, month: 0, year: 2026, type: 'event', title: 'ACM SIGBED Workshop' },
+            // Add more events here as needed
+            // Example: { date: 1, month: 1, year: 2026, type: 'event', title: 'February Event' },
+        ];
+
+        function generateCalendar(year, month) {
+            const calendarDays = document.getElementById('calendarDays');
+            if (!calendarDays) return;
+
+            const monthNames = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 
+                              'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+            calendarDays.innerHTML = '';
+
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = daysInPrevMonth - i;
+                calendarDays.appendChild(day);
+            }
+
+            // Current month days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+
+                const date = new Date(year, month, day);
+                const dayOfWeek = date.getDay();
+
+                // Find event for this day
+                const event = CALENDAR_EVENTS.find(e => e.date === day && e.month === month && e.year === year);
+
+                // Weekly holidays (Sundays only - dayOfWeek === 0)
+                if (dayOfWeek === 0 && !event) {
+                    dayElement.classList.add('weekly-holiday');
+                    const tooltip = document.createElement('span');
+                    tooltip.className = 'calendar-day-tooltip';
+                    tooltip.textContent = 'Weekly Holiday (Sunday)';
+                    dayElement.appendChild(tooltip);
+                }
+
+                // Add holiday or event class based on manual data
+                if (event) {
+                    if (event.type === 'holiday') {
+                        dayElement.classList.add('gazetted-holiday');
+                    } else if (event.type === 'event') {
+                        dayElement.classList.add('restricted-holiday');
+                    }
+
+                    // Add tooltip
+                    const tooltip = document.createElement('span');
+                    tooltip.className = 'calendar-day-tooltip';
+                    tooltip.textContent = event.title;
+                    dayElement.appendChild(tooltip);
+                }
+
+                calendarDays.appendChild(dayElement);
+            }
+
+            // Update month display
+            const monthDisplay = document.querySelector('.calendar-month');
+            if (monthDisplay) {
+                monthDisplay.textContent = `${monthNames[month]} ${year}`;
+            }
+        }
+
+        // Calendar navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize calendar - fixed to January 2026
+            let currentYear = 2026;
+            let currentMonth = 0; // January (0-indexed)
+
+            generateCalendar(currentYear, currentMonth);
+
+            // Testimonials Carousel with Touch Support
+            let currentIndex = 1;
+            const track = document.getElementById('carouselTrack');
+            if (track) {
+                const cards = track.querySelectorAll('.carouselCard');
+                const container = document.querySelector('.carousel-container');
+
+                function updateCarousel() {
+                    cards.forEach((card, i) => {
+                        card.classList.toggle('active', i === currentIndex);
+                    });
+
+                    const cardWidth = cards[0].offsetWidth;
+                    const margin = window.innerWidth <= 768 ? 20 : 40;
+                    const containerWidth = container.offsetWidth;
+                    const offset = (cardWidth + margin) * currentIndex - (containerWidth / 2) + ((cardWidth + margin) / 2);
+                    track.style.transform = `translateX(-${Math.max(0, offset)}px)`;
+                }
+
+                window.moveSlide = function (dir) {
+                    currentIndex = (currentIndex + dir + cards.length) % cards.length;
+                    updateCarousel();
+                };
+
+                // Touch/Swipe Support for Mobile
+                let touchStartX = 0;
+                let touchEndX = 0;
+
+                track.addEventListener('touchstart', function(e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                track.addEventListener('touchend', function(e) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                }, { passive: true });
+
+                function handleSwipe() {
+                    const swipeThreshold = 50;
+                    const diff = touchStartX - touchEndX;
+                    
+                    if (Math.abs(diff) > swipeThreshold) {
+                        if (diff > 0) {
+                            // Swipe left - next
+                            moveSlide(1);
+                        } else {
+                            // Swipe right - previous
+                            moveSlide(-1);
+                        }
+                    }
+                }
+
+                // Mouse drag support for desktop
+                let isMouseDown = false;
+                let mouseStartX = 0;
+
+                track.addEventListener('mousedown', function(e) {
+                    isMouseDown = true;
+                    mouseStartX = e.clientX;
+                    track.style.cursor = 'grabbing';
+                });
+
+                document.addEventListener('mousemove', function(e) {
+                    if (isMouseDown) {
+                        const diff = mouseStartX - e.clientX;
+                        if (Math.abs(diff) > 50) {
+                            if (diff > 0) {
+                                moveSlide(1);
+                            } else {
+                                moveSlide(-1);
+                            }
+                            isMouseDown = false;
+                            track.style.cursor = 'grab';
+                        }
+                    }
+                });
+
+                document.addEventListener('mouseup', function() {
+                    isMouseDown = false;
+                    track.style.cursor = 'grab';
+                });
+
+                // Handle window resize for mobile responsiveness
+                let resizeTimer;
+                window.addEventListener('resize', function() {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(function() {
+                        updateCarousel();
+                    }, 250);
+                });
+
+                // Auto-play with pause on hover/touch
+                let autoPlayInterval;
+                function startAutoPlay() {
+                    autoPlayInterval = setInterval(() => moveSlide(1), 30000);
+                }
+
+                function stopAutoPlay() {
+                    clearInterval(autoPlayInterval);
+                }
+
+                container.addEventListener('mouseenter', stopAutoPlay);
+                container.addEventListener('mouseleave', startAutoPlay);
+                container.addEventListener('touchstart', stopAutoPlay);
+                container.addEventListener('touchend', function() {
+                    setTimeout(startAutoPlay, 5000);
+                });
+
+                updateCarousel();
+                startAutoPlay();
+            }
+
+            // News Slider Navigation
+            const newsSliderTrack = document.getElementById('newsSliderTrack');
+            const newsPrevBtn = document.getElementById('newsPrevBtn');
+            const newsNextBtn = document.getElementById('newsNextBtn');
+            const newsContainer = document.getElementById('newsSliderContainer');
+            
+            if (newsSliderTrack && newsContainer) {
+                let scrollPosition = 0;
+                const cardWidth = 350 + 20; // card width + margin
+                let isPaused = false;
+                let autoScrollInterval = null;
+
+                function updateButtons() {
+                    const maxScroll = newsSliderTrack.scrollWidth - newsContainer.offsetWidth;
+                    if (newsPrevBtn) newsPrevBtn.disabled = scrollPosition <= 0;
+                    if (newsNextBtn) newsNextBtn.disabled = scrollPosition >= maxScroll;
+                }
+
+                function scrollNews(direction) {
+                    const maxScroll = newsSliderTrack.scrollWidth - newsContainer.offsetWidth;
+                    const scrollAmount = cardWidth;
+                    
+                    if (direction === 'next') {
+                        scrollPosition = Math.min(scrollPosition + scrollAmount, maxScroll);
+                    } else {
+                        scrollPosition = Math.max(scrollPosition - scrollAmount, 0);
+                    }
+                    
+                    newsSliderTrack.style.transform = `translateX(-${scrollPosition}px)`;
+                    updateButtons();
+                }
+
+                // Button click handlers
+                if (newsNextBtn) {
+                    newsNextBtn.addEventListener('click', () => scrollNews('next'));
+                }
+                if (newsPrevBtn) {
+                    newsPrevBtn.addEventListener('click', () => scrollNews('prev'));
+                }
+
+                // Pause auto-scroll on hover
+                if (newsContainer) {
+                    newsContainer.addEventListener('mouseenter', () => {
+                        isPaused = true;
+                        if (autoScrollInterval) {
+                            clearInterval(autoScrollInterval);
+                            autoScrollInterval = null;
+                        }
+                    });
+                    newsContainer.addEventListener('mouseleave', () => {
+                        isPaused = false;
+                        startAutoScroll();
+                    });
+                }
+
+                function startAutoScroll() {
+                    if (autoScrollInterval) clearInterval(autoScrollInterval);
+                    autoScrollInterval = setInterval(() => {
+                        if (!isPaused) {
+                            const maxScroll = newsSliderTrack.scrollWidth - newsContainer.offsetWidth;
+                            if (scrollPosition >= maxScroll) {
+                                scrollPosition = 0;
+                            } else {
+                                scrollPosition += 1;
+                            }
+                            newsSliderTrack.style.transform = `translateX(-${scrollPosition}px)`;
+                            updateButtons();
+                        }
+                    }, 50);
+                }
+
+                // Initialize buttons and start auto-scroll
+                updateButtons();
+                startAutoScroll();
+            }
+        });
+    </script>
+    
+    <!-- Announcements Marquee Control Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('announcementsToggle');
+            const marqueeContent = document.querySelector('.announcements-content');
+            const icon = document.getElementById('announcementsIcon');
+            let isPaused = false;
+
+            if (toggleBtn && marqueeContent && icon) {
+                toggleBtn.addEventListener('click', function() {
+                    isPaused = !isPaused;
+                    if (isPaused) {
+                        marqueeContent.classList.add('paused');
+                        icon.classList.remove('fa-pause');
+                        icon.classList.add('fa-play');
+                        toggleBtn.setAttribute('aria-label', 'Resume announcements');
+                    } else {
+                        marqueeContent.classList.remove('paused');
+                        icon.classList.remove('fa-play');
+                        icon.classList.add('fa-pause');
+                        toggleBtn.setAttribute('aria-label', 'Pause announcements');
+                    }
+                });
+            }
+        });
+    </script>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- FlexSlider JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flexslider@2.7.2/jquery.flexslider-min.js"></script>
+    
+    <script>
+        // Announcements Marquee Control
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('announcementsToggle');
+            const marqueeContent = document.querySelector('.announcements-content');
+            const icon = document.getElementById('announcementsIcon');
+            let isPaused = false;
+
+            if (toggleBtn && marqueeContent && icon) {
+                toggleBtn.addEventListener('click', function() {
+                    isPaused = !isPaused;
+                    if (isPaused) {
+                        marqueeContent.classList.add('paused');
+                        icon.classList.remove('fa-pause');
+                        icon.classList.add('fa-play');
+                        toggleBtn.setAttribute('aria-label', 'Resume announcements');
+                    } else {
+                        marqueeContent.classList.remove('paused');
+                        icon.classList.remove('fa-play');
+                        icon.classList.add('fa-pause');
+                        toggleBtn.setAttribute('aria-label', 'Pause announcements');
+                    }
+                });
+            }
+        });
+
+        // Image Slider Initialization
+        jQuery(document).ready(function($) {
+            let lastNav = null;
+
+                // Handle focus on navigation arrows
+                $(document).on("focus", ".flex-direction-nav a", function(e) {
+                    if ($(this).hasClass("flex-next")) {
+                        lastNav = "next";
+                    } else if ($(this).hasClass("flex-prev")) {
+                        lastNav = "prev";
+                    }
+                    $(this).addClass('outline').css({ 
+                        "outline-offset": "-2px",
+                        "outline": "3px solid rgb(158, 87, 0)"
+                    });
+                });
+
+                // Handle blur on navigation arrows
+                $(document).on("blur", ".flex-direction-nav a", function(e) {
+                    $(this).removeClass('outline').removeAttr("style");
+                });
+
+                // Initialize slider after a short delay
+                setTimeout(function() {
+                    let $slider = jQuery('.home-slider');
+                    let controlsDisable = true;
+
+                    $slider.css("visibility", "hidden");
+                    
+                    $slider.flexslider({
+                        animation: "slide",
+                        slideshowSpeed: 4000,
+                        animationSpeed: 600,
+                        directionNav: controlsDisable,
+                        pausePlay: controlsDisable,
+                        controlNav: false,
+                        keyboard: true,
+                        mousewheel: false,
+                        prevText: "",
+                        nextText: "",
+                        start: function(slider) {
+                            $('.flexslider ul.slides li').css({
+                                "position": "relative",
+                                "opacity": "1"
+                            });
+                            slider.find('.flex-direction-nav a').off('keyup');
+
+                            // Remove links from cloned slides for accessibility
+                            jQuery('.flexslider ul.slides li.clone a').each(function() {
+                                jQuery(this).replaceWith(jQuery(this).html());
+                            });
+                            
+                            $slider.addClass('slider-loaded').css("visibility", "visible");
+                        },
+                        after: function(slider) {
+                            let total = slider.count;
+                            let current = slider.currentSlide + 1;
+                            
+                            // Update screen reader notification if element exists
+                            let $notification = $('#sc-site-notification');
+                            if ($notification.length) {
+                                $notification.text(`Banner slides ${current} of ${total}`);
+                            }
+                            
+                            // Focus management for keyboard navigation
+                            if (!slider.playing) {
+                                if (lastNav === "next") {
+                                    slider.find(".flex-direction-nav .flex-next").focus();
+                                } else if (lastNav === "prev") {
+                                    slider.find(".flex-direction-nav .flex-prev").focus();
+                                }
+                                lastNav = null; // reset
+                            }
+                        }
+                    });
+                }, 500);
+        });
+    </script>
+
+    <!-- Footer Logo Carousel Section -->
+    <div style="background: #e9e7fb; width: 100%; padding: 50px 0;">
+        <div class="container" style="max-width: 100%; padding: 0;">
+            <div class="row" style="margin: 0;">
+                <section id="footerScrollbarWrapper" class="footerlogocarousel withbg withborder" aria-label="Other Important Links">
+                    <div class="footerlogocarousel-outer item-count-6" data-flexcontrol='{"animation":"slide","animationLoop":true,"itemWidth":180,"maxItems":8,"minItems":2,"itemMargin":8,"move":1,"controlNav":false,"pauseText":"Pause","playText":"Play","slideshow":true,"slideshowSpeed":3000,"animationSpeed":800,"directionNav":true,"pausePlay":false}'>
+                        <div class="footerScrollbar flexslider">
+                            <ul class="slides" aria-label="Important Sites">
+                                <li>
+                                    <a href="https://kalasalingam.ac.in/" target="_blank" aria-label="Kalasalingam Academy of Research and Education, External site that opens in a new window" onclick="return confirmRedirect(event)">
+                                        <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" alt="KARE Logo"/>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.acm.org/" target="_blank" aria-label="Association for Computing Machinery, External site that opens in a new window" onclick="return confirmRedirect(event)">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Association_for_Computing_Machinery_%28ACM%29_logo.svg/2048px-Association_for_Computing_Machinery_%28ACM%29_logo.svg.png" alt="ACM Logo"/>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://karesgbd.acm.org/" target="_blank" aria-label="KARE ACM SIGBED Student Chapter, External site that opens in a new window" onclick="return confirmRedirect(event)">
+                                        <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/KARE-ACM-SiGBED.png" alt="KARE ACM SIGBED Logo"/>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://sigbed.org/" target="_blank" aria-label="ACM SIGBED, External site that opens in a new window" onclick="return confirmRedirect(event)">
+                                        <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/KARE-ACM-SiGBED.png" alt="ACM SIGBED"/>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://sis.kalasalingam.ac.in/" target="_blank" aria-label="KARE Student Information System, External site that opens in a new window" onclick="return confirmRedirect(event)">
+                                        <img src="https://sis.kalasalingam.ac.in/images/kare_logo.png" alt="KARE SIS"/>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://edu.kalasalingam.ac.in/" target="_blank" aria-label="KARE Education Portal, External site that opens in a new window" onclick="return confirmRedirect(event)">
+                                        <img src="https://edu.kalasalingam.ac.in/images/kare_logo.png" alt="KARE Education"/>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        jQuery(document).ready(function($){
+            $(".footerScrollbar").each(function () {
+                if($(this).find('.flex-viewport').length == 0){
+                    var flexOptions = $(this).parent().data('flexcontrol');
+                    // Ensure auto-scroll is enabled with proper settings
+                    if (flexOptions) {
+                        flexOptions.slideshow = true;
+                        flexOptions.animationLoop = true;
+                        flexOptions.slideshowSpeed = 3000;
+                        flexOptions.animationSpeed = 800;
+                        flexOptions.controlNav = false;
+                        flexOptions.directionNav = true;
+                        flexOptions.pausePlay = false;
+                    }
+                    $(this).flexslider(flexOptions);
+                }
+            });
+            $('.footerScrollbar.flexslider > .flex-direction-nav a.flex-prev').attr({'aria-label': 'Previous Important Sites slide','role': 'button'});
+            $('.footerScrollbar.flexslider > .flex-direction-nav a.flex-next').attr({ 'aria-label': 'Next Important Sites slide', 'role': 'button' });
+            
+            // Pause on hover, resume on mouse leave for better UX
+            $('.footerScrollbar.flexslider').on('mouseenter', function() {
+                $(this).flexslider('pause');
+            }).on('mouseleave', function() {
+                $(this).flexslider('play');
+            });
+        });
+    </script>
+
+    <!-- Main Footer Section -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Left Column: Useful Links -->
+                <div class="footer-column footer-links">
+                    <h3 class="footer-title">Useful Links</h3>
+                    <div class="footer-links-grid">
+                        <div class="footer-links-column">
+                            <a href="#" class="footer-link">About This Website</a>
+                            <a href="#" class="footer-link">Terms of use</a>
+                            <a href="#" class="footer-link">Website Policies</a>
+                            <a href="#" class="footer-link">Site Map</a>
+                            <a href="#" class="footer-link">Help</a>
+                            <a href="#" class="footer-link">Contact Us</a>
+                        </div>
+                        <div class="footer-links-column">
+                            <a href="#" class="footer-link">Feedback</a>
+                            <a href="#" class="footer-link">Web Information Manager</a>
+                            <a href="#" class="footer-link">Recruitment</a>
+                            <a href="#" class="footer-link">Accessibility Statement</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Column: Website Information -->
+                <div class="footer-column footer-info">
+                    <p class="footer-text" style="text-align: center;">Content Owned and Maintained by KARE ACM SIGBED Student Chapter | Kalasalingam Academy of Research and Education</p>
+                    <p class="footer-text" style="text-align: center;">Website is Designed, Developed and Hosted by KARE Technical Team | Kalasalingam Academy of Research and Education</p>
+                    <p class="footer-text" style="text-align: center;">Last Updated: <span id="lastUpdated">January 2026</span></p>
+                </div>
+
+                <!-- Right Column: Logo & Follow Us -->
+                <div class="footer-column footer-social">
+                    <div class="powered-by">
+                        <div class="powered-by-logo">
+                            <img src="https://karesgbd.acm.org/wp-content/uploads/2025/07/KARE-ACM-SiGBED.png" alt="KARE ACM SIGBED Logo" class="footer-logo-img">
+                        </div>
+                    </div>
+                    <div class="follow-us">
+                        <h4 class="follow-us-title">Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="https://linkedin.com" target="_blank" class="social-icon" aria-label="LinkedIn" onclick="return confirmRedirect(event)">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram" onclick="return confirmRedirect(event)">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://youtube.com" target="_blank" class="social-icon" aria-label="YouTube" onclick="return confirmRedirect(event)">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="mailto:contact@karesgbd.acm.org" class="social-icon" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll to Top Button -->
+        <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <script>
+        // Scroll to Top Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            if (scrollToTopBtn) {
+                // Show/hide button based on scroll position
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 300) {
+                        scrollToTopBtn.style.display = 'flex';
+                    } else {
+                        scrollToTopBtn.style.display = 'none';
+                    }
+                });
+
+                // Scroll to top on click
+                scrollToTopBtn.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
